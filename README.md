@@ -79,7 +79,7 @@ Nella schermata iniziale è presente un menù a tendina: in base alla centrale s
 * [Documento di Visione](docs/DocumentoVisione.pdf)
 * [Documento dei Requisiti](docs/DocumentoRequisiti.pdf)
 * [Documento dei Casi d'Uso](docs/DocumentoCasiD'Uso.pdf)
-
+* [Diagramma delle Classi (Model)](docs/DiagrammaClassiModel.png)
 ---
 
 ## Autore
