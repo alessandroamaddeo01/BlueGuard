@@ -1,52 +1,81 @@
 # BlueGuard
 
-**BlueGuard** è una piattaforma Java stand-alone sviluppata per il coordinamento delle emergenze ambientali legate all'inquinamento delle risorse idriche (oceani, mari, fiumi e laghi). Il sistema funge da centrale operativa centralizzata: riceve segnalazioni, calcola oggettivamente l'indice di rischio di ogni evento e gestisce l'assegnazione automatica dei mezzi di bonifica più idonei fino alla rendicontazione finale nello storico.
+**BlueGuard** è un applicativo Java stand-alone per il coordinamento delle emergenze ambientali legate all'inquinamento delle risorse idriche (oceani, mari, fiumi e laghi). Permette di catalogare le segnalazioni, calcolare oggettivamente la priorità di intervento e assegnare automaticamente i mezzi di bonifica più idonei fino alla registrazione dello storico.
 
 ---
 
-## Funzionalità principali
+## Funzionalità Principali
 
-* **Autenticazione Operatore:** accesso protetto tramite username e password verificati tra gli operatori autorizzati della centrale operativa.
-* **Acquisizione e Catalogazione Eventi:** registrazione di segnalazioni di inquinamento con coordinate geografiche, data di rilevamento, estensione dell'area colpita ($km^2$), zona marina interessata e tipologia di agente inquinante (*Liquidi Chimici*, *Macro-rifiuti* o *Micro-rifiuti*), associando automaticamente i parametri di tossicità e dispersione.
-* **Analisi del Rischio e Coda di Priorità:** calcolo automatico dell'Indice di Rischio (IR) incrociando pericolosità dell'inquinante, superficie colpita e criticità della zona (es. Zone Acquatiche Protette), mantenendo le emergenze ordinate per priorità decrescente.
-* **Gestione Flotta e Assegnazione Automatica:** monitoraggio in tempo reale dello stato operativo (Libero / Occupato) e dell'autonomia residua, con controllo automatico di compatibilità tecnica e stima di tempi/consumi prima di assegnare la missione al mezzo ottimale.
-* **Gestione Ricariche e Rifornimenti:** ripristino manuale dell'autonomia al 100% per i mezzi disponibili, con segnalazioni visive automatiche quando si scende sotto la soglia di sicurezza (4h per i Droni Acquatici, 40h per i Battelli Ecologici, 60h per le Navi Skimmer).
-* **Simulazione Missioni e Storico:** tracciamento automatico dello svolgimento e della chiusura della missione (proporzionale alla durata stimata), aggiornamento della posizione del mezzo, riduzione dell'autonomia e salvataggio dell'intervento nello storico cronologico (`dd/MM/yyyy`).
-
----
-
-## Tipologie di mezzi
-
-La flotta gestita dal sistema comprende tre categorie ispirate a unità reali:
-* **Drone Acquatico** *(ispirato a Jellyfishbot, IADYS)*: alimentato a batteria, dotato di filtrazione per **micro-rifiuti** (microplastiche e microfibre).
-* **Battello Ecologico** *(ispirato a Pelikan, Garbage)*: unità polivalente a carburante per la raccolta di **macro-rifiuti** solidi e la dissoluzione di **liquidi chimici**.
-* **Nave Skimmer** *(ispirata alle unità Lamor)*: unità navale ad alta capacità a carburante per sversamenti estesi di **liquidi chimici** e idrocarburi.
+1. **Autenticazione Operatore**
+   * Accesso protetto tramite username e password alla centrale operativa.
+2. **Gestione Eventi e Priorità**
+   * Registrazione di segnalazioni (coordinate, data, area in km², zona marina e tipologia di inquinante).
+   * Calcolo automatico dell'Indice di Rischio (IR) e coda dinamica ordinata per urgenza decrescente.
+3. **Gestione Flotta**
+   * Monitoraggio in tempo reale di stato (Libero/Occupato) e autonomia residua dei mezzi.
+   * Ricarica/rifornimento al 100% con allerte visive sotto la soglia di sicurezza.
+4. **Coordinamento Missioni**
+   * Assegnazione automatica del mezzo compatibile e con autonomia sufficiente.
+   * Simulazione della missione e chiusura automatica con aggiornamento coordinate e consumi.
+5. **Storico e Bilancio**
+   * Consultazione cronologica degli interventi conclusi (`dd/MM/yyyy`).
 
 ---
 
-## Architettura e tecnologie
+## Mezzi di Bonifica
 
-* **Linguaggio:** Java (OOP)
-* **Ambiente di sviluppo:** Eclipse IDE
-* **Pattern architetturali:** MVC (separazione tra Model, View e Controller) e pattern **DAO** (*Data Access Object*) per astrarre la persistenza dei dati.
-* **Dati iniziali:** nella versione attuale viene utilizzata un'implementazione in-memory (`CentraleDAOInMemory`) con **3 centrali operative, 45 mezzi e 90 eventi**, predisposta per una futura integrazione con database SQLite tramite JDBC.
+* **Drone Acquatico** *(batteria)* — Filtrazione **micro-rifiuti** (microplastiche e microfibre).
+* **Battello Ecologico** *(carburante)* — Raccolta **macro-rifiuti** e dissoluzione **liquidi chimici**.
+* **Nave Skimmer** *(carburante)* — Intervento su sversamenti estesi di **liquidi chimici** e idrocarburi.
+
+---
+
+## Tecnologie Implementate
+
+![Java](https://img.shields.io/badge/Backend-Java-007396?style=for-the-badge&logo=openjdk&logoColor=white)
+![Eclipse](https://img.shields.io/badge/IDE-Eclipse-2C2255?style=for-the-badge&logo=eclipseide&logoColor=white)
+![Pattern](https://img.shields.io/badge/Architettura-MVC%20%2B%20DAO-4CAF50?style=for-the-badge)
+
+* **Java (OOP):** Logica di dominio, calcolo del rischio e gestione della flotta.
+* **Eclipse IDE:** Ambiente di sviluppo utilizzato per il progetto.
+* **MVC & DAO:** Separazione tra interfaccia, logica e accesso ai dati (`CentraleDAOInMemory`, predisposto per futura integrazione SQLite/JDBC).
+
+---
+
+## Requisiti e Avvio
+
+1. **Requisiti:**
+   * Java Development Kit (JDK)
+   * Eclipse IDE
+2. **Clonare la repository:**
+   ```bash
+   git clone [https://github.com/alessandroamaddeo01/BlueGuard.git](https://github.com/alessandroamaddeo01/BlueGuard.git)
+   ```
+3. **Importare in Eclipse:**
+   * Aprire Eclipse → `File → Import → Existing Projects into Workspace` e selezionare la cartella `BlueGuard`.
+4. **Avviare l'applicazione:**
+   * Eseguire la classe principale contenente il metodo `main` dentro `src/`.
+
+---
+
+## Guida Rapida (Dati di Prova)
+
+All'avvio, il sistema carica automaticamente **3 centrali operative, 45 mezzi e 90 eventi** tramite `CentraleDAOInMemory`.
+
+* **Credenziali di esempio:**
+  *(Inserisci qui un username e una password validi presenti nel tuo `CentraleDAOInMemory`, così chi testa il progetto entra subito)*
+
+```text
+username: ...   password: ...
+```
 
 ---
 
 ## Documentazione
 
-Tutta la documentazione di analisi e progettazione è consultabile nella cartella [`docs/`](docs/):
 * [Documento di Visione](docs/DocumentoVisione.pdf)
 * [Documento dei Requisiti](docs/DocumentoRequisiti.pdf)
 * [Documento dei Casi d'Uso](docs/DocumentoCasiD'Uso.pdf)
-
----
-
-## Avvio del progetto
-
-1. Clona la repository o scarica il progetto.
-2. Importa la cartella in **Eclipse IDE** (`File → Import → Existing Projects into Workspace`).
-3. Esegui la classe principale contenente il metodo `main` presente all'interno della cartella `src/`.
 
 ---
 
