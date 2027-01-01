@@ -61,6 +61,7 @@
 ## Guida Rapida (Dati di Prova)
 
 All'avvio, il sistema carica automaticamente **3 centrali operative, 45 mezzi e 90 eventi** tramite `CentraleDAOInMemory`.
+Nella schermata iniziale è presente un menù a tendina: in base alla centrale selezionata possono effettuare l'accesso solo gli operatori registrati per quella sede. Attualmente sono presenti 6 operatori distribuiti nelle 3 centrali operative.
 
 | Centrale | Username | Password |
 | :--- | :--- | :--- |
