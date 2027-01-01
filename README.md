@@ -62,12 +62,14 @@
 
 All'avvio, il sistema carica automaticamente **3 centrali operative, 45 mezzi e 90 eventi** tramite `CentraleDAOInMemory`.
 
-* **Credenziali di esempio:**
-  *(Inserisci qui un username e una password validi presenti nel tuo `CentraleDAOInMemory`, così chi testa il progetto entra subito)*
-
-```text
-username: ...   password: ...
-```
+| Centrale | Username | Password |
+| :--- | :--- | :--- |
+| `CENTRALE-01` | `Alessandro` | `pass0` |
+| `CENTRALE-01` | `Laura` | `pass1` |
+| `CENTRALE-02` | `Sofia` | `pass2` |
+| `CENTRALE-02` | `Sara` | `pass3` |
+| `CENTRALE-03` | `Maria` | `pass4` |
+| `CENTRALE-03` | `Luigi` | `pass5` |
 
 ---
 
