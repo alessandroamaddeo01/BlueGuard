@@ -80,6 +80,7 @@ Nella schermata iniziale è presente un menù a tendina: in base alla centrale s
 * [Documento dei Requisiti](docs/DocumentoRequisiti.pdf)
 * [Documento dei Casi d'Uso](docs/DocumentoCasiD'Uso.pdf)
 * [Diagramma delle Classi (Model)](docs/DiagrammaClassiModel.png)
+* [Architettura MVC + DAO](docs/ArchitetturaMVC_DAO.png)
 ---
 
 ## Autore
