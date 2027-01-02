@@ -1,5 +1,9 @@
 # BlueGuard
 
+<p align="center">
+  <img src="docs/logo.png" alt="BlueGuard Logo" width="200">
+</p>
+
 **BlueGuard** è un applicativo Java stand-alone per il coordinamento delle emergenze ambientali legate all'inquinamento delle risorse idriche (oceani, mari, fiumi e laghi). Permette di catalogare le segnalazioni, calcolare oggettivamente la priorità di intervento e assegnare automaticamente i mezzi di bonifica più idonei fino alla registrazione dello storico.
 
 ---
