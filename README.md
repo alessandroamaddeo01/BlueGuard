@@ -49,7 +49,7 @@
    * Eclipse IDE
 2. **Clonare la repository:**
    ```bash
-   git clone [https://github.com/alessandroamaddeo01/BlueGuard.git](https://github.com/alessandroamaddeo01/BlueGuard.git)
+   git clone https://github.com/alessandroamaddeo01/BlueGuard.git
    ```
 3. **Importare in Eclipse:**
    * Aprire Eclipse → `File → Import → Existing Projects into Workspace` e selezionare la cartella `BlueGuard`.
